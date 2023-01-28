@@ -31,10 +31,11 @@
             </svg>
             <select class="flex-1 appearance-none bg-transparent py-2 pl-9 pr-3 text-sm font-semibold"
                     onchange="location = this.value;">
-                <option value="category" disabled selected>الجامعة
+                <option  value="category" disabled selected>الجامعة
                 </option>
+                <option  value="/" >جميع الجامعات</option>
                 @foreach($universities as $university)
-                    <option value="/?university={{ $university->shortcut }}"
+                    <option value="/?university={{ $university->shortcut }}&{{http_build_query(request()->except('page'))}}"
                         {{ $university->shortcut == request('university') ? "selected" : "" }}>
                         {{ $university->name }}
                     </option>
@@ -54,10 +55,10 @@
                 </g>
             </svg>
             <select class="flex-1 appearance-none bg-transparent py-2 pr-3 pl-9 text-sm font-semibold"
-                    onchange="location = this.value;"
-            >
+                    onchange="location = this.value;">
                 <option value="category" disabled selected>النادي
                 </option>
+                <option  value="/" >جميع الاندية الطلابية</option>
                 @foreach($clubs as $club)
                     <option value="/?club={{ $club->shortcut }}"
                         {{ $club->shortcut == request('club') ? "selected" : "" }}>
