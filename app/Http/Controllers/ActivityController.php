@@ -12,7 +12,7 @@ class ActivityController extends Controller
     //
     public function index(){
 
-        return view('general.index', [
+        return view('activities.index', [
             'activities' => Activity::latest()->filter(request([
                 'search',
                 'club',
@@ -24,7 +24,7 @@ class ActivityController extends Controller
     }
 
     public function show(Activity $activity){
-        return view('general.activity' , [
+        return view('activities.show' , [
             'activity' => $activity
         ]);
     }
