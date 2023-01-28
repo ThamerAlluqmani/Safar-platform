@@ -17,7 +17,7 @@ class ActivityController extends Controller
                 'search',
                 'club',
                 'university'
-            ]))->get(),
+            ]))->paginate(6),
             'clubs' => Club::get(),
             'universities' => University::get(),
         ]);
