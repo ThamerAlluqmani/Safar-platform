@@ -13,7 +13,7 @@ class ActivityController extends Controller
     public function index(){
 
         return view('activities.index', [
-            'activities' => Activity::latest()->filter(request([
+            'activities' => Activity::with('club.university')->latest()->filter(request([
                 'search',
                 'club',
                 'university'

@@ -9,7 +9,7 @@ class Activity extends Model
 {
     use HasFactory;
     protected $guarded = ['id'];
-    protected $with = ['club' , 'author'];
+    protected $with = ['author'];
     public function scopeFilter($query, array $filters){
         // activity search
         $query->when($filters['search'] ?? false , fn ($query, $search) => $query
