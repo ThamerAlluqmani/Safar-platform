@@ -2,6 +2,7 @@
 
 use App\Models\University;
 use App\Models\User;
+use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Database\Query\Builder;
 use \App\Models\Activity;
@@ -19,6 +20,16 @@ use \App\Http\Controllers\ActivityController;
 |
 */
 
+require __DIR__.'/auth.php';
+Route::get('/dashboard', function () {
+    return view('dashboard');
+})->middleware(['auth', 'verified'])->name('dashboard');
+Route::middleware('auth')->group(function () {
+    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
+    Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+});
+
 Route::get('/', [ActivityController::class , 'index'])->name('home');
 Route::get('/{activity}', [ActivityController::class , 'show'])->name('show');
 
@@ -35,7 +46,6 @@ Route::get('/universities/{university:shortcut}' , function (University $univers
         'university' => $university
     ]);
 });
-
 Route::get('/authors/{author:username}' , function (User $author){
     return view('general.author', [
         'author' => $author

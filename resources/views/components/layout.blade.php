@@ -17,7 +17,18 @@
             </a>
         </div>
         <div class="mt-8 md:mt-0">
-            <a href="/" class="text-xs font-bold uppercase">الرئيسية</a>
+            @guest
+                <a href="/login" class="text-xs font-bold uppercase">سجل دخولك</a>
+            @else
+                <a href="/dashboard" class="text-xs font-bold uppercase ml-6">لوحة التحكم</a>
+                <!-- Authentication -->
+                <form class="inline" method="POST" action="{{ route('logout') }}">
+                    @csrf
+                    <button type="submit" class="text-xs font-bold uppercase ml-6">
+                        تسجيل الخروج
+                    </button>
+                </form>
+            @endguest
             <a href="#" class="bg-blue-500 mr-3 rounded-full text-xs font-semibold text-white uppercase py-3 px-5">
                 اشترك في النشرة البريدية
             </a>
