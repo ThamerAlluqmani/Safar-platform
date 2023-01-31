@@ -5,7 +5,8 @@
                 <img src="/images/illustration-1.png" alt="" class="rounded-xl">
 
                 <p class="mt-4 block text-gray-400 text-xs">
-                    تم النشر <time>{{ $activity->created_at->diffForHumans() }}</time>
+                    تم النشر
+                    <time>{{ $activity->created_at->diffForHumans() }}</time>
                 </p>
 
                 <div class="flex items-center lg:justify-center text-sm mt-4">
@@ -37,14 +38,14 @@
                         العودة للانشطة والفعاليات
                     </a>
 
-{{--                    <div class="space-x-2">--}}
-{{--                        <a href="#"--}}
-{{--                           class="px-3 py-1 border border-blue-300 rounded-full text-blue-300 text-xs uppercase font-semibold"--}}
-{{--                           style="font-size: 10px">Techniques</a>--}}
-{{--                        <a href="#"--}}
-{{--                           class="px-3 py-1 border border-red-300 rounded-full text-red-300 text-xs uppercase font-semibold"--}}
-{{--                           style="font-size: 10px">Updates</a>--}}
-{{--                    </div>--}}
+                    {{--                    <div class="space-x-2">--}}
+                    {{--                        <a href="#"--}}
+                    {{--                           class="px-3 py-1 border border-blue-300 rounded-full text-blue-300 text-xs uppercase font-semibold"--}}
+                    {{--                           style="font-size: 10px">Techniques</a>--}}
+                    {{--                        <a href="#"--}}
+                    {{--                           class="px-3 py-1 border border-red-300 rounded-full text-red-300 text-xs uppercase font-semibold"--}}
+                    {{--                           style="font-size: 10px">Updates</a>--}}
+                    {{--                    </div>--}}
                 </div>
 
                 <h1 class="font-bold text-3xl lg:text-4xl mb-10">
@@ -57,6 +58,13 @@
                     </p>
                 </div>
             </div>
+
+            <section class="col-span-8 col-start-5 mt-10 space-y-4">
+                <x-activity-comment-form :id="$activity->id" />
+                @foreach($comments as $comment)
+                    <x-activity-comment :comment="$comment"/>
+                @endforeach
+            </section>
         </article>
     </main>
 </x-layout>

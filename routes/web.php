@@ -1,13 +1,14 @@
 <?php
 
+use App\Http\Controllers\CommentController;
 use App\Models\University;
 use App\Models\User;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Database\Query\Builder;
-use \App\Models\Activity;
-use \App\Models\Club;
-use \App\Http\Controllers\ActivityController;
+use App\Models\Activity;
+use App\Models\Club;
+use App\Http\Controllers\ActivityController;
 
 /*
 |--------------------------------------------------------------------------
@@ -32,6 +33,7 @@ Route::middleware('auth')->group(function () {
 
 Route::get('/', [ActivityController::class , 'index'])->name('home');
 Route::get('/{activity}', [ActivityController::class , 'show'])->name('show');
+Route::post('/{activity}', [CommentController::class , 'store'])->name('comment.store');
 
 Route::get('/clubs/{club:shortcut}' , function (Club $club){
     return view('general.club', [

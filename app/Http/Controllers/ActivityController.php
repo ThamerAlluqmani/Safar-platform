@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Activity;
 use App\Models\Club;
+use App\Models\Comment;
 use App\Models\University;
 use Illuminate\Http\Request;
 
@@ -25,7 +26,8 @@ class ActivityController extends Controller
 
     public function show(Activity $activity){
         return view('activities.show' , [
-            'activity' => $activity
+            'activity' => $activity,
+            'comments' =>  $activity->comments
         ]);
     }
 }

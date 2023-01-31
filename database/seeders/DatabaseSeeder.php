@@ -5,6 +5,7 @@ namespace Database\Seeders;
 // use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use App\Models\Activity;
 use App\Models\Club;
+use App\Models\Comment;
 use App\Models\University;
 use App\Models\User;
 use Illuminate\Database\Seeder;
@@ -24,8 +25,9 @@ class DatabaseSeeder extends Seeder
         $university = University::factory()->create([
             'name' => 'Jubail industrial collage'
         ]);
-        Activity::factory(20)->create([
+        Activity::factory(10)->create([
             'user_id' => $user->id
         ]);
+        Comment::factory(10)->create();
     }
 }
