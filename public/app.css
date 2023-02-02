@@ -1,3 +1,6 @@
+html{
+    scroll-behavior: smooth;
+}
 .short-description{
     white-space: nowrap;
     overflow: hidden;

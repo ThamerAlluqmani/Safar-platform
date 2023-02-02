@@ -143,6 +143,13 @@ return [
         // 'store'  => 'redis',
     ],
 
+    'mailchimp' => [
+        'key' => env('mailchimp_key'),
+        'lists' => [
+            'subscribers' => env('mailchimp_LIST_SUBSCRIBERS')
+        ]
+    ],
+
     /*
     |--------------------------------------------------------------------------
     | Autoloaded Service Providers

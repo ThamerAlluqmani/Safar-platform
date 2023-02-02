@@ -1,12 +1,11 @@
 <?php
 
 use App\Http\Controllers\CommentController;
+use App\Http\Controllers\NewsletterController;
 use App\Models\University;
 use App\Models\User;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
-use Illuminate\Database\Query\Builder;
-use App\Models\Activity;
 use App\Models\Club;
 use App\Http\Controllers\ActivityController;
 
@@ -22,6 +21,8 @@ use App\Http\Controllers\ActivityController;
 */
 
 require __DIR__.'/auth.php';
+// services
+Route::post('/newsletter' , NewsletterController::class);
 Route::get('/dashboard', function () {
     return view('dashboard');
 })->middleware(['auth', 'verified'])->name('dashboard');
