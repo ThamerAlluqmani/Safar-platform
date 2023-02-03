@@ -1,5 +1,5 @@
 @props([
-    'activity'
+    'post'
 ])
 <article
     class="transition-colors duration-300 hover:bg-gray-100 border border-black border-opacity-0 hover:border-opacity-5 rounded-xl">
@@ -22,18 +22,18 @@
 
                 <div class="mt-4">
                     <h1 class="text-3xl">
-                        {{ $activity->title }}
+                        {{ $post->title }}
                     </h1>
 
                     <span class="mt-2 block text-gray-400 text-xs">
-                                        تم النشر <time>{{ $activity->created_at->diffForHumans() }}</time>
+                                        تم النشر <time>{{ $post->created_at->diffForHumans() }}</time>
                                     </span>
                 </div>
             </header>
 
             <div class="text-sm mt-2">
                 <p>
-                    {{ $activity->description }}
+                    {{ $post->description }}
                 </p>
 
             </div>
@@ -42,17 +42,14 @@
                 <div class="flex items-center text-sm">
                     <img src="/images/lary-avatar.svg" alt="Lary avatar">
                     <div class="mr-3">
-                        <h5 class="font-bold">{{ $activity->author->name }}</h5>
+                        <h5 class="font-bold">{{ $post->author->name }}</h5>
                         <h6>
-                            <a href="/clubs/{{$activity->club->shortcut}}">{{$activity->club->name}}</a>
-                            at
-                            <a href="/universities/{{$activity->club->university->shortcut}}">{{$activity->club->university->name}}</a>
-                        </h6>
+                            <a href="/categories/{{$post->category->shortcut}}">{{$post->category->name}}</a>
                     </div>
                 </div>
 
                 <div class="hidden lg:block">
-                    <a href="{{ $activity->id }}"
+                    <a href="{{ $post->id }}"
                        class="transition-colors duration-300 text-xs font-semibold bg-gray-200 hover:bg-gray-300 rounded-full py-2 px-8"
                     >التفاصيل</a>
                 </div>

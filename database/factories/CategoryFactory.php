@@ -2,13 +2,12 @@
 
 namespace Database\Factories;
 
-use App\Models\University;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
- * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Club>
+ * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Category>
  */
-class ClubFactory extends Factory
+class CategoryFactory extends Factory
 {
     /**
      * Define the model's default state.
@@ -19,7 +18,6 @@ class ClubFactory extends Factory
     {
         return [
             'name' => $this->faker->name,
-            'university_id' => University::factory(),
             'shortcut' => $this->faker->unique()->userName(),
         ];
     }

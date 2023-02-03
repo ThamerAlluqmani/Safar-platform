@@ -2,12 +2,11 @@
 
 use App\Http\Controllers\CommentController;
 use App\Http\Controllers\NewsletterController;
-use App\Models\University;
 use App\Models\User;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
-use App\Models\Club;
-use App\Http\Controllers\ActivityController;
+use App\Models\Category;
+use App\Http\Controllers\PostController;
 
 /*
 |--------------------------------------------------------------------------
@@ -32,23 +31,17 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
-Route::get('/', [ActivityController::class , 'index'])->name('home');
-Route::get('/{activity}', [ActivityController::class , 'show'])->name('show');
-Route::post('/{activity}', [CommentController::class , 'store'])->name('comment.store');
+Route::get('/', [PostController::class , 'index'])->name('home');
+Route::get('/{post}', [PostController::class , 'show'])->name('show');
+Route::post('/{post}', [CommentController::class , 'store'])->name('comment.store');
 
-Route::get('/clubs/{club:shortcut}' , function (Club $club){
-    return view('general.club', [
-        'activities' => $club->activities,
-        'club' => $club
+Route::get('/categories/{category:shortcut}' , function (Category $category){
+    return view('general.category', [
+        'posts' => $category->posts,
+        'category' => $category
     ]);
 });
 
-Route::get('/universities/{university:shortcut}' , function (University $university){
-    return view('general.university', [
-        'clubs' => $university->clubs,
-        'university' => $university
-    ]);
-});
 Route::get('/authors/{author:username}' , function (User $author){
     return view('general.author', [
         'author' => $author

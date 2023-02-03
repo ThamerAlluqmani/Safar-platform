@@ -2,15 +2,16 @@
 
 namespace Database\Factories;
 
+use App\Models\Category;
 use App\Models\Club;
 use App\Models\University;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
- * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Activity>
+ * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Post>
  */
-class ActivityFactory extends Factory
+class PostFactory extends Factory
 {
     /**
      * Define the model's default state.
@@ -21,8 +22,7 @@ class ActivityFactory extends Factory
     {
         return [
             'user_id' => User::factory(),
-            'club_id' => Club::factory(),
-            'university_id' => University::factory(),
+            'category_id' => Category::factory(),
             'title' => $this->faker->sentence,
             'description' => $this->faker->paragraph,
             'date' => $this->faker->date

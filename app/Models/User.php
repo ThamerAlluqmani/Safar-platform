@@ -45,9 +45,9 @@ class User extends Authenticatable
     ];
 
 
-    public function activities(): HasMany
+    public function posts(): HasMany
     {
-        return $this->hasMany(Activity::class);
+        return $this->hasMany(Post::class);
     }
 
     public function comments(): HasMany

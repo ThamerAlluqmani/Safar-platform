@@ -6,17 +6,15 @@
 
                 <p class="mt-4 block text-gray-400 text-xs">
                     تم النشر
-                    <time>{{ $activity->created_at->diffForHumans() }}</time>
+                    <time>{{ $post->created_at->diffForHumans() }}</time>
                 </p>
 
                 <div class="flex items-center lg:justify-center text-sm mt-4">
                     <img src="/images/lary-avatar.svg" alt="Lary avatar">
                     <div class="mr-3 text-right">
-                        <h5 class="font-bold">{{ $activity->author->name }}</h5>
+                        <h5 class="font-bold">{{ $post->author->name }}</h5>
                         <h6>
-                            <a href="/clubs/{{$activity->club->shortcut}}">{{$activity->club->name}}</a>
-                            at
-                            <a href="/universities/{{$activity->club->university->shortcut}}">{{$activity->club->university->name}}</a>
+                            <a href="/categories/{{$post->category->shortcut}}">{{$post->category->name}}</a>
                         </h6>
                     </div>
                 </div>
@@ -49,20 +47,20 @@
                 </div>
 
                 <h1 class="font-bold text-3xl lg:text-4xl mb-10">
-                    {{ $activity->title }}
+                    {{ $post->title }}
                 </h1>
 
                 <div class="space-y-4 lg:text-lg leading-loose">
                     <p>
-                        {{ $activity->description }}
+                        {{ $post->description }}
                     </p>
                 </div>
             </div>
 
             <section class="col-span-8 col-start-5 mt-10 space-y-4">
-                <x-activity-comment-form :id="$activity->id" />
+                <x-post-comment-form :id="$post->id" />
                 @foreach($comments as $comment)
-                    <x-activity-comment :comment="$comment"/>
+                    <x-post-comment :comment="$comment"/>
                 @endforeach
             </section>
         </article>

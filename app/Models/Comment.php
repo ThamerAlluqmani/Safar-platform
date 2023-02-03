@@ -15,8 +15,8 @@ class Comment extends Model
     {
         return $this->belongsTo(User::class);
     }
-    public function Activity(): BelongsTo
+    public function post(): BelongsTo
     {
-        return $this->belongsTo(Activity::class);
+        return $this->belongsTo(Post::class);
     }
 }

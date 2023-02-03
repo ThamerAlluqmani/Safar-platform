@@ -1,13 +1,13 @@
 <x-layout>
     <article>
         <h4>
-            {{ $university->name }}
+            {{ $category->name }}
         </h4>
-        الاندية الطلابية:
-        @foreach($clubs as $club)
+        الانشطة الحالية:
+        @foreach($activities as $activity)
             <article>
                 <h4>
-                    <a href="/clubs/{{ $club->shortcut }}">{{ $club->name }}</a>
+                    <a href="/{{ $activity->id }}">{{ $activity->title }}</a>
                 </h4>
             </article>
         @endforeach
