@@ -10,15 +10,11 @@
 
         <div class="flex-1 flex flex-col justify-between">
             <header class="mt-8 lg:mt-0">
-{{--                <div class="space-x-2">--}}
-{{--                    <a href="#"--}}
-{{--                       class="px-3 py-1 border border-blue-300 rounded-full text-blue-300 text-xs uppercase font-semibold"--}}
-{{--                       style="font-size: 10px">Techniques</a>--}}
-
-{{--                    <a href="#"--}}
-{{--                       class="px-3 py-1 border border-red-300 rounded-full text-red-300 text-xs uppercase font-semibold"--}}
-{{--                       style="font-size: 10px">Updates</a>--}}
-{{--                </div>--}}
+                <div class="space-x-2">
+                    <a href="/categories/{{$post->category->shortcut}}"
+                       class="px-3 py-1 border border-blue-300 rounded-full text-blue-300 text-xs uppercase font-semibold"
+                       style="font-size: 10px">{{$post->category->name}}</a>
+                </div>
 
                 <div class="mt-4">
                     <h1 class="text-3xl">
@@ -43,8 +39,6 @@
                     <img src="/images/lary-avatar.svg" alt="Lary avatar">
                     <div class="mr-3">
                         <h5 class="font-bold">{{ $post->author->name }}</h5>
-                        <h6>
-                            <a href="/categories/{{$post->category->shortcut}}">{{$post->category->name}}</a>
                     </div>
                 </div>
 

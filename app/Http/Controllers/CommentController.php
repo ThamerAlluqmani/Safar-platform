@@ -2,8 +2,8 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Activity;
 use App\Models\Comment;
+use App\Models\Post;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -35,14 +35,14 @@ class CommentController extends Controller
      * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
-    public function store(Request $request, Activity $activity)
+    public function store(Request $request, Post $post)
     {
         $request->validate([
             'comment' => ['required', 'string',]
         ]);
         $comment = Comment::create([
             'user_id' => Auth::id(),
-            'activity_id' => $activity->id,
+            'post_id' => $post->id,
             'comment' => $request->comment
         ]);
         return back()->with('success', 'التعليق بنجاح');

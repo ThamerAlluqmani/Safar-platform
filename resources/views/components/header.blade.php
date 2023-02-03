@@ -3,7 +3,7 @@
 ])
 <header class="max-w-xl mx-auto mt-20 text-center">
     <h1 class="text-4xl">
-        منصة <span class="text-blue-500">الاندية الطلابية</span> للانشطة والفعاليات
+        منصة <span class="text-blue-500">سفر</span> لمشاركة تجارب الرحلات
     </h1>
 
     <h2 class="inline-flex mt-2">
@@ -12,7 +12,7 @@
                                                        alt="Head of Lary the mascot"></h2>
 
     <p class="text-sm mt-14">
-        المنصة التي من خلالها يتم تسهيل وتنظيم المشاركة في الانشطة والفعاليات التي تقام في الاندية الطلابية
+        المنصة التي من خلالها يتم نشر تجارب السفر والرحلات وإدراج الصور ومقاطع الفيديو الخاصة بالتجارب
     </p>
 
     <div class="space-y-2 lg:space-y-0 lg:space-x-4 mt-8">
@@ -29,9 +29,9 @@
             </svg>
             <select class="flex-1 appearance-none bg-transparent py-2 pr-3 pl-9 text-sm font-semibold"
                     onchange="location = this.value;">
-                <option value="category" disabled selected>النادي
+                <option value="category" disabled selected>التصنيف
                 </option>
-                <option  value="/" >جميع الاندية الطلابية</option>
+                <option  value="/" >جميع الأصناف</option>
                 @foreach($categories as $category)
                     <option value="/?category={{ $category->shortcut }}"
                         {{ $category->shortcut == request('category') ? "selected" : "" }}>
@@ -46,7 +46,7 @@
         <!-- Search -->
         <div class="relative flex lg:inline-flex items-center bg-gray-100 rounded-xl px-3 py-2 mb-4">
             <form method="GET" action="#">
-                <input type="text" name="search" placeholder="ابحث عن فعالية"
+                <input type="text" name="search" placeholder="ابحث عن مقالة"
                        class="bg-transparent placeholder-black font-semibold text-sm"
                        value="{{ request('search') }}"
                 >

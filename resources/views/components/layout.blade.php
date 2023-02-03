@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-    <title>منصة الاندية الطلابية | Student clubs platform</title>
+    <title>منصة سفر | Safar platform</title>
     <link href="https://unpkg.com/tailwindcss@^2/dist/tailwind.min.css" rel="stylesheet">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,7 +13,7 @@
     <nav class="md:flex md:justify-between md:items-center">
         <div>
             <a href="/">
-                <img src="/images/logo.png" alt="Laracasts Logo" width="100" height="16">
+                <img src="{{ asset('images/safar-logo.jpg') }}" alt="safar Logo" width="100">
             </a>
         </div>
         <div class="mt-8 md:mt-0">
@@ -61,7 +61,7 @@
     {{ $slot }}
     <footer id="footer" class="bg-gray-100 border border-black border-opacity-5 rounded-xl text-center py-16 px-10 mt-16">
         <img src="/images/lary-newsletter-icon.svg" alt="" class="mx-auto -mb-6" style="width: 145px;">
-        <h5 class="text-3xl">خليك معانا واحضر الفعاليات أول بأول</h5>
+        <h5 class="text-3xl">اشترك بالنشرة البريدية، عشان نرسل لك آخر التجارب</h5>
         <p class="text-sm mt-3">نوعدك ماراح نزعجك بكثرة الرسائل</p>
 
         <div class="mt-10">
