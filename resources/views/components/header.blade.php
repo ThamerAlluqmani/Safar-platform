@@ -46,7 +46,7 @@
         <!-- Search -->
         <div class="relative flex lg:inline-flex items-center bg-gray-100 rounded-xl px-3 py-2 mb-4">
             <form method="GET" action="#">
-                <input type="text" name="search" placeholder="ابحث عن مقالة"
+                <input type="text" name="search" placeholder="ابحث عن تجربة"
                        class="bg-transparent placeholder-black font-semibold text-sm"
                        value="{{ request('search') }}"
                 >

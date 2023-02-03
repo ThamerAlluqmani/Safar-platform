@@ -1,13 +1,13 @@
 <x-layout>
     <article>
         <h4>
-            {{ $category->name }}
+            {{ $category->name }} التصنيف:
         </h4>
-        الانشطة الحالية:
-        @foreach($activities as $activity)
+        <h3>التجارب:</h3>
+        @foreach($posts as $post)
             <article>
                 <h4>
-                    <a href="/{{ $activity->id }}">{{ $activity->title }}</a>
+                    <a href="/{{ $post->id }}">{{ $post->title }}</a>
                 </h4>
             </article>
         @endforeach
