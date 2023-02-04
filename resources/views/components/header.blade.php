@@ -44,12 +44,19 @@
         </div>
 
         <!-- Search -->
-        <div class="relative flex lg:inline-flex items-center bg-gray-100 rounded-xl px-3 py-2 mb-4">
+        <div class="relative flex lg:inline-flex items-center">
             <form method="GET" action="#">
-                <input type="text" name="search" placeholder="ابحث عن تجربة"
-                       class="bg-transparent placeholder-black font-semibold text-sm"
-                       value="{{ request('search') }}"
+                <div class="bg-gray-100 flex lg:inline-flex px-3 py-2 mb-4 rounded-xl">
+                    <input type="text" name="search" placeholder="ابحث عن تجربة"
+                           class="bg-transparent placeholder-black font-semibold text-sm"
+                           value="{{ request('search') }}"
+                    >
+                </div>
+                <button type="submit"
+                        class="transition-colors duration-300 bg-blue-500 hover:bg-blue-600  rounded-xl text-xs font-semibold text-white uppercase px-6 py-2 mb-4"
                 >
+                    بحث
+                </button>
             </form>
         </div>
     </div>
