@@ -20,9 +20,7 @@
     </header>
     <div class="mt-6">
         <textarea required @guest disabled @endguest placeholder="شاركنا وش ودك تقول" class="p-2 w-full text-sm focus:outline-none" name="comment" cols="30" rows="3"></textarea>
-    @error('comment')
-        <span class="text-red-600">{{ $message }}</span>
-    @enderror
+   <x-form.error name="comment" />
     </div>
     @auth
         <div class="flex justify-end mt-6 pt-6 border-t border-gray-200 pt-6">
