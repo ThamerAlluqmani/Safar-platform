@@ -25,7 +25,6 @@ class PostFactory extends Factory
             'category_id' => Category::factory(),
             'title' => $this->faker->sentence,
             'description' => $this->faker->paragraph,
-            'date' => $this->faker->date
         ];
     }
 }

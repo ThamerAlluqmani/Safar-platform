@@ -26,6 +26,6 @@ class NewsletterController extends Controller
                 'email' => 'لم يتم تسجيل البريد الإلكتروني المرسل، أعد المحاولة'
             ]);
         }
-        return back()->with('success', 'البريد الإلكتروني بنجاح، راح نعلمك اذا فيه فعالية خلك قريب');
+        return back()->with('success', 'البريد الإلكتروني بنجاح، راح نعلمك اذا فيه تجربة جديدة');
     }
 }

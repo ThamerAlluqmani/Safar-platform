@@ -20,9 +20,7 @@ return new class extends Migration
             $table->string('title');
             $table->text('description');
             $table->text('thumbnail')->nullable();
-            $table->date('date');
             $table->timestamps();
-            $table->timestamp('published_at')->nullable();
         });
     }
 

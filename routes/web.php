@@ -30,11 +30,19 @@ Route::middleware('auth')->group(function () {
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
+Route::get('/admin-panel' , function (){
+    return view('admin');
+})->middleware('admin');
 
-Route::get('/', [PostController::class , 'index'])->name('home');
-Route::get('/{post}', [PostController::class , 'show'])->name('show');
+
+
+Route::controller(PostController::class)->group(function () {
+    Route::get('/', 'index')->name('home');
+    Route::get('/{post}', 'show')->name('show');
+    Route::get('/posts/create', 'create')->name('posts.create')->middleware('auth');
+    Route::post('/posts/create', 'store')->name('posts.store')->middleware('auth');
+});
 Route::post('/{post}', [CommentController::class , 'store'])->name('comment.store');
-
 Route::get('/categories/{category:shortcut}' , function (Category $category){
     return view('general.category', [
         'posts' => $category->posts,
