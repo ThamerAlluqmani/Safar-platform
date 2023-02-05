@@ -2,8 +2,10 @@
 
 use App\Http\Controllers\CommentController;
 use App\Http\Controllers\NewsletterController;
+use App\Models\Post;
 use App\Models\User;
 use App\Http\Controllers\ProfileController;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 use App\Models\Category;
 use App\Http\Controllers\PostController;
@@ -23,7 +25,8 @@ require __DIR__.'/auth.php';
 // services
 Route::post('/newsletter' , NewsletterController::class);
 Route::get('/dashboard', function () {
-    return view('dashboard');
+    $posts = Post::where('user_id', Auth::user()->id)->latest()->paginate(5);
+    return view('dashboard', compact('posts'));
 })->middleware(['auth', 'verified'])->name('dashboard');
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
@@ -34,14 +37,9 @@ Route::get('/admin-panel' , function (){
     return view('admin');
 })->middleware('admin');
 
+Route::get('/' , [PostController::class , 'index'])->name('home');
+Route::resource('posts', PostController::class);
 
-
-Route::controller(PostController::class)->group(function () {
-    Route::get('/', 'index')->name('home');
-    Route::get('/{post}', 'show')->name('show');
-    Route::get('/posts/create', 'create')->name('posts.create')->middleware('auth');
-    Route::post('/posts/create', 'store')->name('posts.store')->middleware('auth');
-});
 Route::post('/{post}', [CommentController::class , 'store'])->name('comment.store');
 Route::get('/categories/{category:shortcut}' , function (Category $category){
     return view('general.category', [

@@ -1,4 +1,4 @@
-@props(['name' , 'arabicName' , 'type' => 'text' , 'required' => ''])
+@props(['post' => null, 'name' , 'arabicName' , 'type' => 'text' , 'required' => ''])
 
 <x-form.field>
     <x-form.label name="{{ $name }}" arabicName="{{ $arabicName }}" />
@@ -8,6 +8,7 @@
               type="text"
               name="{{ $name }}"
               id="{{ $name }}"
-              {{ $required }}>{{ old($name) }}</textarea>
+              {{ $required }}
+    >@if($post){{ $post->$name }}@else{{ old($name) }}@endif</textarea>
     <x-form.error name="{{ $name }}"/>
 </x-form.field>

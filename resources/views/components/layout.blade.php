@@ -2,6 +2,8 @@
 <html lang="ar" dir="rtl">
 <head>
     <title>منصة سفر | Safar platform</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
     <link href="https://unpkg.com/tailwindcss@^2/dist/tailwind.min.css" rel="stylesheet">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,7 +22,8 @@
             @guest
                 <a href="/login" class="text-xs font-bold uppercase">سجل دخولك</a>
             @else
-                <a href="/dashboard" class="text-xs font-bold uppercase ml-6">لوحة التحكم</a>
+                <a href="/dashboard" class="text-xs font-bold uppercase ml-6">المقالات الخاصة بك</a>
+                <a href="{{ route('profile.edit') }}" class="text-xs font-bold uppercase ml-6"> البيانات الشخصية</a>
                 <!-- Authentication -->
                 <form class="inline" method="POST" action="{{ route('logout') }}">
                     @csrf

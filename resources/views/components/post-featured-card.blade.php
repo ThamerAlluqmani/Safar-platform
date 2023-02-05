@@ -43,7 +43,7 @@
                 </div>
 
                 <div class="hidden lg:block">
-                    <a href="{{ $post->id }}"
+                    <a href="{{ route('posts.show', $post->id) }}"
                        class="transition-colors duration-300 text-xs font-semibold bg-gray-200 hover:bg-gray-300 rounded-full py-2 px-8"
                     >التفاصيل</a>
                 </div>

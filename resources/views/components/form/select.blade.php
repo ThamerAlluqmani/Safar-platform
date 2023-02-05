@@ -1,4 +1,4 @@
-@props(['options' , 'name' , 'arabicName' , 'required' => 'required'])
+@props(['post' => null ,'options' , 'name' , 'arabicName' , 'required' => 'required'])
 
 <x-form.field>
     <x-form.label name="{{ $name }}" arabicName="{{ $arabicName }}" />
@@ -11,7 +11,11 @@
         @foreach($options as $option)
             <option
                 value="{{ $option->id }}"
-                {{ old($name) == $option->id ? 'selected' : '' }}
+                @if($post)
+                    {{ $option->id == $post->category_id ? 'selected' : '' }}
+                @else
+                    {{ old($name) == $option->id  ? 'selected' : '' }}
+                @endif
             >
                 {{ $option->name }}
             </option>
